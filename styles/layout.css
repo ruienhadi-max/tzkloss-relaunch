@@ -1,0 +1,98 @@
+/* ============================================================================
+   layout.css — Container, Sektionsflächen, Raster, Rhythmus.
+
+   Spezifitätsregel für dieses Projekt:
+   Vertikale Abstände kommen AUSSCHLIESSLICH von .section (außen) und
+   .stack > * + * (innen). Elementklassen setzen kein margin-top/-bottom.
+   Damit kann keine Elementklasse eine Sektion überstimmen.
+   ========================================================================= */
+
+.wrap {
+  width: 100%;
+  max-width: var(--wrap);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+.wrap--narrow { max-width: var(--wrap-narrow); }
+
+/* ---- Sektionsflächen ---------------------------------------------------- */
+
+.section { padding-block: var(--section-y); }
+.section--tight { padding-block: clamp(2.5rem, 2rem + 3vw, 4.5rem); }
+.section--flush-top { padding-top: 0; }
+
+.section--paper { background: var(--bg); color: var(--text); }
+.section--chalk { background: var(--bg-alt); color: var(--text); }
+
+.section--pine {
+  background: var(--bg-deep);
+  color: var(--text-on-deep);
+}
+.section--pine .tag { color: var(--text-label-on-deep); }
+.section--pine p { color: var(--text-on-deep); }
+.section--pine .muted { color: var(--text-muted-on-deep); }
+.section--pine hr { border-top-color: var(--rule-on-deep); }
+
+.muted { color: var(--text-muted); }
+
+/* ---- Vertikaler Rhythmus innerhalb einer Sektion ------------------------ */
+
+.stack > * + * { margin-top: var(--s5); }
+.stack--tight > * + * { margin-top: var(--s3); }
+.stack--loose > * + * { margin-top: var(--s7); }
+
+/* ---- Sektionskopf ------------------------------------------------------- */
+
+.head { max-width: 46rem; }
+.head > * + * { margin-top: var(--s4); }
+.head .lede { font-size: var(--fs-lede); line-height: var(--lh-lede); max-width: var(--measure-lede); color: var(--text-muted); }
+.section--pine .head .lede { color: var(--text-muted-on-deep); }
+
+.lede { font-size: var(--fs-lede); line-height: var(--lh-lede); max-width: var(--measure-lede); }
+
+/* ---- Raster ------------------------------------------------------------- */
+
+.grid { display: grid; gap: var(--s5); }
+.grid--2 { grid-template-columns: 1fr; }
+.grid--3 { grid-template-columns: 1fr; }
+.grid--4 { grid-template-columns: 1fr; }
+
+@media (min-width: 40em) {
+  .grid--3, .grid--4 { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 64em) {
+  .grid { gap: var(--s6); }
+  .grid--2 { grid-template-columns: repeat(2, 1fr); }
+  .grid--3 { grid-template-columns: repeat(3, 1fr); }
+  .grid--4 { grid-template-columns: repeat(4, 1fr); }
+}
+
+/* Text links, Objekt rechts — das vierte wiederkehrende Muster. */
+.split { display: grid; gap: var(--s7); align-items: start; }
+@media (min-width: 64em) {
+  .split { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s8); align-items: center; }
+  /* --40: Text schmal, Objekt breit (Grafik braucht die Fläche).
+     --60: Text breit, Bild schmal (Fließtext braucht die Fläche). */
+  .split--40 { grid-template-columns: minmax(0, 4fr) minmax(0, 6fr); }
+  .split--60 { grid-template-columns: minmax(0, 6fr) minmax(0, 4fr); }
+}
+
+/* ---- Flächenabschluss --------------------------------------------------- */
+
+.rule-top { border-top: 1px solid var(--rule); }
+.section--pine .rule-top { border-top-color: var(--rule-on-deep); }
+
+/* ---- Abstand nach einem Sektionskopf ------------------------------------ *
+ * Eine Klasse statt inline-styles, damit der Rhythmus an einer Stelle liegt. */
+.head__after { margin-top: var(--s7); }
+
+/* ---- Hero --------------------------------------------------------------- */
+
+.hero__top { display: grid; gap: var(--s5); }
+@media (min-width: 64em) {
+  .hero__top { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: var(--s8); align-items: end; }
+}
+.hero__top .lede { color: var(--text-muted); }
+
+.hero__doors { margin-top: var(--s8); }
+.hero__proof { margin-top: var(--s7); }

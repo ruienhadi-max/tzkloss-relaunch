@@ -1,0 +1,34 @@
+# ============================================================================
+# Privatpreisliste Ergotherapie.
+# Übernommen von therapiezentrum-kloss.de/preise/ (Spalte "Privatversicherte"),
+# Stand 2026. Keine Zahl geändert. Zur Selbstzahlerspalte siehe physiotherapie.yaml.
+# ============================================================================
+
+stand: "2026"
+quelle: Privatpreisliste der Praxis, Stand 2026
+
+gruppen:
+  - titel: Behandlung
+    hinweis: Abrechnung je Behandlungseinheit nach Verordnung.
+    positionen:
+      - { leistung: Funktionsanalyse, privat: 70, minuten: 30, passiv: false }
+      - { leistung: Motorisch-funktionelle Behandlung, privat: 95, minuten: 30, passiv: false }
+      - { leistung: Sensomotorisch-perzeptive Behandlung, privat: 130, minuten: 45, passiv: false }
+      - { leistung: Psychisch-funktionelle Behandlung, privat: 160, minuten: 60, passiv: false }
+      - { leistung: Hirnleistungstraining, privat: 95, minuten: 30, passiv: false }
+      - { leistung: Behandlung nach Hock, privat: 140, minuten: 60, passiv: false }
+      - { leistung: Tapen inklusive Material, privat: 35, minuten: 30, passiv: false }
+      - { leistung: Schienenbau, privat: null, minuten: null, passiv: false }
+
+  - titel: Ergänzende Anwendungen
+    hinweis: Bestandteil einer Behandlung, nicht als eigener Termin buchbar.
+    positionen:
+      - { leistung: Thermische Anwendung, privat: 15, minuten: 10, passiv: true }
+
+  - titel: Wege, Berichte, Verwaltung
+    positionen:
+      - { leistung: Hausbesuch je Termin, privat: 50, minuten: null, passiv: false }
+      - { leistung: Hausbesuch im Heim, privat: 30, minuten: null, passiv: false }
+      - { leistung: Fahrtkosten je Kilometer, privat: 0.38, minuten: null, passiv: false }
+      - { leistung: Therapiebericht auf Anforderung, privat: 110, minuten: null, passiv: false }
+      - { leistung: Verwaltungsaufwand je Verordnung, privat: 10, minuten: null, passiv: false }

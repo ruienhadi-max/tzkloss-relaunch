@@ -1,0 +1,50 @@
+# ============================================================================
+# Privatpreisliste Physiotherapie.
+#
+# Übernommen von therapiezentrum-kloss.de/preise-physio/ (Spalte
+# "Privatversicherte"), Stand 2026. Keine Zahl ist geändert oder ergänzt.
+#
+# Die frühere Selbstzahlerspalte ist bewusst NICHT übernommen: Sie lag durchgängig
+# unter dem Privattarif und hat Selbstzahlung als Sparoption gerahmt. Selbstzahlung
+# gibt es auf dieser Website nur noch als Programm (content/programme/).
+# ============================================================================
+
+stand: "2026"
+quelle: Privatpreisliste der Praxis, Stand 2026
+
+gruppen:
+  - titel: Behandlung
+    hinweis: Abrechnung je Behandlungseinheit nach Verordnung.
+    positionen:
+      - { leistung: Funktionsanalyse, privat: 70, minuten: null, passiv: false }
+      - { leistung: Allgemeine Krankengymnastik, privat: 50, minuten: 30, passiv: false }
+      - { leistung: Krankengymnastik ZNS / Bobath, privat: 80, minuten: 30, passiv: false }
+      - { leistung: Manuelle Therapie, privat: 60, minuten: 30, passiv: false }
+      - { leistung: Manuelle Lymphdrainage, privat: 60, minuten: 30, passiv: false }
+      - { leistung: Manuelle Lymphdrainage, privat: 90, minuten: 45, passiv: false }
+      - { leistung: Manuelle Lymphdrainage, privat: 120, minuten: 60, passiv: false }
+      - { leistung: Kompressionsbandagierung einer Extremität, privat: 40, minuten: 30, passiv: false }
+      - { leistung: Behandlung nach Hock, privat: 140, minuten: 60, passiv: false }
+      - { leistung: Schröpfen mit Nachbehandlung, privat: 100, minuten: 60, passiv: false }
+
+  - titel: Ergänzende Anwendungen
+    hinweis: >-
+      Diese Anwendungen sind Bestandteil einer Behandlung, nicht ihr Zweck. Wir bieten
+      sie nicht als eigenständigen Termin an — eine Massage ohne Befund und ohne Ziel
+      verkauft Ihnen eine halbe Stunde, aber keine Veränderung.
+    positionen:
+      - { leistung: Klassische Massagetherapie, privat: 35, minuten: 30, passiv: true }
+      - { leistung: Segment-, Perios- und Colonmassage, privat: 35, minuten: 30, passiv: true }
+      - { leistung: Bindegewebsmassage, privat: 45, minuten: 30, passiv: true }
+      - { leistung: Wärmetherapie Fango / Naturmoor, privat: 30, minuten: 20, passiv: true }
+      - { leistung: Heiße Rolle, privat: 25, minuten: 30, passiv: true }
+      - { leistung: Elektrotherapie, privat: 15, minuten: 30, passiv: true }
+      - { leistung: Ultraschall, privat: 25, minuten: 5, passiv: true }
+      - { leistung: Schröpfen, privat: 35, minuten: 20, passiv: true }
+
+  - titel: Wege, Berichte, Verwaltung
+    positionen:
+      - { leistung: Hausbesuch, privat: 40, minuten: null, passiv: false }
+      - { leistung: Therapiebericht auf Anforderung, privat: 110, minuten: null, passiv: false }
+      - { leistung: Übermittlung eines Berichts, privat: 5, minuten: null, passiv: false }
+      - { leistung: Verwaltungsaufwand je Verordnung, privat: 10, minuten: null, passiv: false }

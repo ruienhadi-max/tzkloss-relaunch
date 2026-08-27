@@ -1,0 +1,129 @@
+# ============================================================================
+# .htaccess — Auslieferung des statischen Exports auf Apache (all-inkl).
+#
+# Enthält: 301-Weiterleitungen von den WordPress-URLs, Kompression, Caching,
+# Sicherheits-Header. Die Datei liegt in public/ und wird beim Build nach out/
+# kopiert. Sie gehört ins Wurzelverzeichnis des Webspace.
+# ============================================================================
+
+# ---------------------------------------------------------------------------
+# 1 · Weiterleitungen der Bestands-URLs
+#     Keine dieser Adressen darf nach dem Relaunch auf 404 laufen. Sie sind
+#     teilweise seit Jahren indexiert und stehen auf Ausdrucken in der Praxis.
+# ---------------------------------------------------------------------------
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # https und ohne www erzwingen — vor allen anderen Regeln.
+  RewriteCond %{HTTPS} !=on
+  RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [R=301,L]
+
+  RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+  RewriteRule ^(.*)$ https://%1/$1 [R=301,L]
+
+  # Leistungen
+  RewriteRule ^leistungen-3/?$                 /leistungen/                      [R=301,L]
+  RewriteRule ^leistungen-physiotherapie/?$    /leistungen/                      [R=301,L]
+  RewriteRule ^leistungen-neurologie/?$        /leistungen/neurologie/           [R=301,L]
+  RewriteRule ^leistungen-handtherapie/?$      /leistungen/handtherapie/         [R=301,L]
+  RewriteRule ^leistungen-orthopaedie/?$       /leistungen/orthopaedie-schmerz/  [R=301,L]
+  RewriteRule ^leistungen-schmerztherapie/?$   /leistungen/orthopaedie-schmerz/  [R=301,L]
+  RewriteRule ^leistungen-paediatrie/?$        /leistungen/paediatrie/           [R=301,L]
+
+  # Preise. /preise/ war die Ergo-Liste, /preise-physio/ die Physio-Liste.
+  RewriteRule ^preise-physio/?$                /preise/#einzelleistungen         [R=301,L]
+  RewriteRule ^preise-ergo/?$                  /preise/#einzelleistungen         [R=301,L]
+
+  # Karriere
+  RewriteRule ^karrierev2/?$                   /karriere/                        [R=301,L]
+
+  # Übrig gebliebener WordPress-Beispielbeitrag
+  RewriteRule ^uncategorized/hello-world/?$    /                                 [R=301,L]
+
+  # WordPress-Reste, die sonst 404 oder Angriffsfläche wären
+  RewriteRule ^wp-(admin|login|content|includes|json)(/.*)?$  /                  [R=301,L]
+  RewriteRule ^xmlrpc\.php$                    /                                 [R=301,L]
+  RewriteRule ^feed/?$                         /                                 [R=301,L]
+  RewriteRule ^\?p=[0-9]+$                     /                                 [R=301,L]
+
+  # Statischer Export: Verzeichnis-URLs auf die passende index.html
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteCond %{REQUEST_FILENAME}/index.html -f
+  RewriteRule ^(.*)$ $1/index.html [L]
+</IfModule>
+
+# ---------------------------------------------------------------------------
+# 2 · Fehlerseite
+# ---------------------------------------------------------------------------
+
+ErrorDocument 404 /404.html
+
+# ---------------------------------------------------------------------------
+# 3 · Kompression
+# ---------------------------------------------------------------------------
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/css text/xml
+  AddOutputFilterByType DEFLATE application/javascript application/json
+  AddOutputFilterByType DEFLATE application/xml application/rss+xml
+  AddOutputFilterByType DEFLATE image/svg+xml
+</IfModule>
+
+<IfModule mod_brotli.c>
+  AddOutputFilterByType BROTLI_COMPRESS text/html text/plain text/css text/xml
+  AddOutputFilterByType BROTLI_COMPRESS application/javascript application/json
+  AddOutputFilterByType BROTLI_COMPRESS application/xml image/svg+xml
+</IfModule>
+
+# ---------------------------------------------------------------------------
+# 4 · Caching
+#     Alles unter /_next/static/ trägt einen Hash im Dateinamen und darf
+#     unbegrenzt gecacht werden. HTML nie, sonst sehen Besucher alte Preise.
+# ---------------------------------------------------------------------------
+
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresDefault                          "access plus 1 month"
+  ExpiresByType text/html                 "access plus 0 seconds"
+  ExpiresByType application/xml           "access plus 1 hour"
+  ExpiresByType image/avif                "access plus 1 year"
+  ExpiresByType image/webp                "access plus 1 year"
+  ExpiresByType font/woff2                "access plus 1 year"
+  ExpiresByType text/css                  "access plus 1 year"
+  ExpiresByType application/javascript    "access plus 1 week"
+</IfModule>
+
+<IfModule mod_headers.c>
+  <FilesMatch "\.(avif|webp|jpg|png|svg|woff2)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  <FilesMatch "\.html$">
+    Header set Cache-Control "public, max-age=0, must-revalidate"
+  </FilesMatch>
+
+  # ---------------------------------------------------------------------------
+  # 5 · Sicherheits-Header
+  #     Die CSP ist eng, weil diese Website nichts von Dritten lädt.
+  #     Sobald ein Buchungstool eingebunden wird, muss sie erweitert werden —
+  #     bewusst und nicht durch Aufweichen auf 'unsafe-inline' überall.
+  # ---------------------------------------------------------------------------
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Permissions-Policy "geolocation=(), microphone=(), camera=(), interest-cohort=()"
+  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; form-action 'self'; frame-ancestors 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests"
+</IfModule>
+
+# ---------------------------------------------------------------------------
+# 6 · Zugriffsschutz
+# ---------------------------------------------------------------------------
+
+<FilesMatch "^\.">
+  Require all denied
+</FilesMatch>
+
+Options -Indexes

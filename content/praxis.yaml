@@ -1,0 +1,59 @@
+# ============================================================================
+# praxis.yaml — Stammdaten. Diese Datei ändern, nicht den Code.
+#
+# Alles unter "# ZU BESTÄTIGEN" ist auf der alten Website nirgends belegt.
+# Vor dem Livegang mit der Praxis durchtelefonieren. Siehe README, Abschnitt
+# "Offene Punkte".
+# ============================================================================
+
+name: Therapiezentrum Uta Kloss GbR
+kurzname: Therapiezentrum Kloss
+claim: Physiotherapie und Ergotherapie mit Schwerpunkt Neurologie
+gegruendet: 1998
+
+strasse: Goetheweg 130
+plz: "99974"
+ort: Mühlhausen
+region: Thüringen
+land: DE
+geo:
+  # Näherung Goetheweg 130. TODO: exakte Koordinaten aus dem Geoportal Thüringen
+  lat: 51.2033
+  lng: 10.4667
+
+telefon: 03601 472425
+telefonE164: "+493601472425"
+email: info@therapiezentrum-kloss.de
+emailJobs: jobs@therapiezentrum-kloss.de
+
+# ---------------------------------------------------------------------------
+# ZU BESTÄTIGEN — auf therapiezentrum-kloss.de nicht veröffentlicht
+# ---------------------------------------------------------------------------
+
+# Öffnungszeiten stehen auf der Bestandsseite nirgends. Diese Werte stammen aus
+# dem Prototyp und sind ungeprüft. Sie gehen als strukturierte Daten an Google.
+oeffnungszeiten:
+  - tage: [Monday, Tuesday, Wednesday, Thursday]
+    von: "07:00"
+    bis: "18:00"
+  - tage: [Friday]
+    von: "07:00"
+    bis: "14:00"
+
+# Leistungszusage. Die Praxis muss sie operativ halten können, sonst raus.
+terminzusageWerktage: 5
+
+# Zahl der Behandelnden laut Karriereseite: 10 Therapeut:innen + 1 Bürokraft.
+therapeutinnen: 10
+behandlungsraeume: 10
+
+# Schalter für die Patientenstimmen auf der Startseite.
+# false = nichts wird gerendert. Steht bis zur anwaltlichen Prüfung auf false:
+# Für beide Zitate fehlt eine dokumentierte Veröffentlichungsfreigabe, und die
+# Formulierungen enthalten Superlative über die Behandlungsqualität (§ 11 HWG).
+# Siehe components/content/Testimonials.tsx und README.
+testimonialsAnzeigen: false
+
+barrierefrei: true
+parkplaetze: Parkplätze direkt am Haus
+oepnv: Bus 1 und 5 bis Haltestelle Goetheweg

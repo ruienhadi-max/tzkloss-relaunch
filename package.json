@@ -1,0 +1,32 @@
+{
+  "name": "tzkloss-relaunch",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Relaunch therapiezentrum-kloss.de – Physio- und Ergotherapie Mühlhausen",
+  "scripts": {
+    "dev": "next dev -p 4321",
+    "images": "node scripts/build-images.mjs",
+    "build": "npm run images && next build && node scripts/strip-runtime.mjs",
+    "start": "npx serve out -p 4321",
+    "lint": "next lint",
+    "typecheck": "tsc --noEmit",
+    "predev": "npm run images"
+  },
+  "dependencies": {
+    "@types/js-yaml": "^4.0.9",
+    "gray-matter": "4.0.3",
+    "js-yaml": "^4.1.0",
+    "marked": "^15.0.7",
+    "next": "16.3.3",
+    "react": "19.1.1",
+    "react-dom": "19.1.1",
+    "zod": "3.25.76"
+  },
+  "devDependencies": {
+    "@types/node": "22.10.2",
+    "@types/react": "19.1.1",
+    "@types/react-dom": "19.1.1",
+    "sharp": "0.34.2",
+    "typescript": "5.7.3"
+  }
+}

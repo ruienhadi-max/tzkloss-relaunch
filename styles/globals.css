@@ -1,0 +1,12 @@
+/* Reihenfolge ist Absicht:
+   Erst Tokens, dann Grundlagen, dann Layout, dann generische Bausteine —
+   und zuletzt shell.css und finder.css, damit Kopf, Fuß und Signature-Element
+   generische Regeln überschreiben können, ohne Spezifität hochzuschrauben.
+   (Vorher stand shell.css vor components.css. Ergebnis: `.btn { display: inline-flex }`
+   hat `.hdr__cta { display: none }` überstimmt und der mobile Kopf war überfüllt.) */
+@import './tokens.css';
+@import './base.css';
+@import './layout.css';
+@import './components.css';
+@import './finder.css';
+@import './shell.css';

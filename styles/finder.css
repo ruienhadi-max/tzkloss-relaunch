@@ -1,0 +1,202 @@
+/* ============================================================================
+   finder.css — Kostenträger-Finder (Signature-Element) und Versorgungslücke.
+   Das ist die eine Stelle, an der die Seite gestalterisch laut sein darf.
+   ========================================================================= */
+
+/* ---- Kostenträger-Finder ------------------------------------------------ */
+
+.finder {
+  background: var(--pine);
+  color: var(--text-on-deep);
+  border-radius: var(--r-card);
+  overflow: hidden;
+}
+
+.finder__q { padding: var(--s6) var(--s5); border-bottom: 1px solid var(--rule-on-deep); }
+@media (min-width: 48em) { .finder__q { padding: var(--s7); } }
+
+.finder__q h3 {
+  font-size: var(--fs-h4);
+  color: var(--text-on-deep);
+  max-width: 30ch;
+}
+.finder__hint {
+  font-family: var(--mono);
+  font-size: var(--fs-label);
+  letter-spacing: 0.06em;
+  color: var(--text-muted-on-deep);
+  margin-top: var(--s2);
+}
+
+.chips { display: flex; flex-wrap: wrap; gap: var(--s3); margin-top: var(--s5); }
+
+.chip {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s2);
+  min-height: 48px;
+  padding: 0.6em 1.1em;
+  background: transparent;
+  color: var(--text-on-deep);
+  border: 1.5px solid var(--rule-on-deep);
+  border-radius: var(--r-btn);
+  font-family: var(--sans);
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.25;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--dur-1) var(--ease), color var(--dur-1) var(--ease), border-color var(--dur-1) var(--ease);
+}
+.chip:hover { border-color: var(--chalk); }
+
+/* Ausgewählt: Amber-Fläche, Tinte als Label.
+   Amber gegen Pine misst 4,78 : 1 (≥ 3 : 1 für Zustandsunterschiede,
+   WCAG 2.2 SC 1.4.11), Tinte auf Amber 6,10 : 1 (AA).
+   Der Zustand hängt zusätzlich an aria-pressed, nicht allein an der Farbe. */
+.chip[aria-pressed='true'] {
+  background: var(--action);
+  color: var(--action-text);
+  border-color: var(--action);
+  font-weight: 600;
+}
+.chip[aria-pressed='true']::before {
+  content: '';
+  width: 9px; height: 9px;
+  border-radius: 50%;
+  background: var(--pine);
+  flex: 0 0 auto;
+}
+
+/* Chips auf hellem Grund (Teamfilter).
+   Diese Regeln müssen hinter .chip stehen — bei gleicher Spezifität entscheidet
+   die Reihenfolge, und components.css wird vor finder.css importiert. */
+.chips--light { margin-top: 0; }
+.chip--light { color: var(--text); border-color: var(--line-strong); }
+.chip--light:hover { border-color: var(--pine); }
+.chip--light[aria-pressed='true'] {
+  background: var(--pine);
+  color: var(--paper);
+  border-color: var(--pine);
+}
+.chip--light[aria-pressed='true']::before { background: var(--amber); }
+
+/* ---- Ergebnisse --------------------------------------------------------- */
+
+.finder__out { padding: var(--s5); display: grid; gap: var(--s4); }
+@media (min-width: 48em) { .finder__out { padding: var(--s7); } }
+
+/* Anleitung, kein Label — deshalb Fließschrift und keine Versalien.
+   Vier Zeilen Mono-Versalien waren auf 390 px kaum lesbar, und die Zielgruppe
+   ist alt und teils neurologisch eingeschränkt. */
+.finder__empty {
+  max-width: 52ch;
+  font-size: var(--fs-small);
+  line-height: 1.6;
+  color: var(--text-label-on-deep);
+}
+
+/* Ohne JavaScript stehen alle sieben Wege vollständig da.
+   Mit JavaScript bleiben sie ebenfalls alle sichtbar — nicht ausgewählte aber
+   zusammengeklappt auf Name und Betrag. Der Finder ist damit nie ein leerer
+   Kasten, und man sieht vor dem ersten Klick, dass es sieben Töpfe gibt. */
+.finder__out[data-filter='on'] .src:not(.is-on) { padding: var(--s4) var(--s5); }
+.finder__out[data-filter='on'] .src:not(.is-on) > p,
+.finder__out[data-filter='on'] .src:not(.is-on) > .src__law { display: none; }
+.finder__out[data-filter='on'] .src:not(.is-on) .src__name { font-size: 1.0625rem; }
+
+.src {
+  background: var(--paper);
+  border-radius: var(--r-card);
+  padding: var(--s5);
+  border-left: 4px solid var(--moss);
+}
+.src--pay { border-left-color: var(--action); }
+
+.src__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s2) var(--s4);
+}
+.src__name { font-family: var(--display); font-weight: 700; font-size: var(--fs-h4); letter-spacing: -0.015em; color: var(--ink); }
+.src__amt {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--note-figure);
+  white-space: nowrap;
+}
+.src p { color: var(--text-muted); font-size: var(--fs-small); line-height: 1.6; margin-top: var(--s3); }
+.src__law {
+  display: inline-block;
+  margin-top: var(--s3);
+  font-family: var(--mono);
+  font-size: var(--fs-label);
+  letter-spacing: 0.04em;
+  color: var(--pine-3);
+}
+
+.finder__foot {
+  max-width: none;
+  padding: var(--s5);
+  border-top: 1px solid var(--rule-on-deep);
+  font-size: var(--fs-small);
+  line-height: 1.6;
+  color: var(--text-muted-on-deep);
+}
+@media (min-width: 48em) { .finder__foot { padding: var(--s5) var(--s7); } }
+
+/* ---- Versorgungslücke --------------------------------------------------- */
+
+.gapbar { display: grid; gap: var(--s6); }
+
+.gapbar__row { display: grid; gap: var(--s3); }
+
+.gapbar__lab {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--s4);
+  font-family: var(--mono);
+  font-size: var(--fs-label);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.gapbar__lab span:first-child { color: var(--text-on-deep); }
+.gapbar__lab span:last-child { color: var(--text-label-on-deep); font-variant-numeric: tabular-nums; }
+
+.gapbar__track {
+  position: relative;
+  height: 34px;
+  border-radius: var(--r-btn);
+  background: var(--pine-2);
+  overflow: hidden;
+}
+.gapbar__fill {
+  height: 100%;
+  border-radius: var(--r-btn);
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform var(--dur-3) var(--ease);
+}
+.gapbar.is-on .gapbar__fill { transform: scaleX(1); }
+
+/* 6 von rund 28 Wochen — die Balkenlängen sind das Verhältnis, nicht Dekoration. */
+.gapbar__fill--rx   { width: 21%; background: var(--moss); }
+.gapbar__fill--need { width: 100%; background: linear-gradient(90deg, var(--moss) 0 21%, var(--amber) 21% 100%); }
+.gapbar.is-on .gapbar__fill--need { transition-delay: 180ms; }
+
+.gapbar__note {
+  font-size: var(--fs-small);
+  line-height: 1.6;
+  color: var(--text-muted-on-deep);
+}
+.gapbar__note b { color: var(--text-label-on-deep); font-weight: 500; }
+
+@media (prefers-reduced-motion: reduce) {
+  .gapbar__fill { transform: scaleX(1); }
+}
+.no-js .gapbar__fill { transform: scaleX(1); }

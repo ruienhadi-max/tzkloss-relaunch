@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Therapiezentrum Kloss">
+  <rect width="64" height="64" rx="10" fill="#12332A"/>
+  <rect x="14" y="21" width="14" height="4" rx="2" fill="#D08A16"/>
+  <rect x="14" y="34" width="36" height="4" rx="2" fill="#EDEFE9"/>
+  <rect x="14" y="45" width="24" height="4" rx="2" fill="#558A70"/>
+</svg>

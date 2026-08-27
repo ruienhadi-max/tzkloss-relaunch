@@ -1,0 +1,9 @@
+node_modules/
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+.DS_Store
+# Erzeugte Bildvarianten. Quelle sind die Originale in assets/img/,
+# neu gebaut mit `npm run images` (läuft automatisch vor dev und build).
+public/img/
